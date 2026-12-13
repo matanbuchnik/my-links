@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>הקישורים שלי</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="title-row">
+      <h1>הקישורים שלי</h1>
+      <span class="badge" title="המידע בעמוד זה אינו אמיתי">נתוני דמה</span>
+    </div>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">מצב כהה</button>
+  </header>
+
+  <main class="container">
+    <div class="search">
+      <label for="search-input">חיפוש</label>
+      <input id="search-input" type="search" placeholder="חיפוש לפי כותרת או תיאור" autocomplete="off">
+    </div>
+
+    <div id="filters" class="filters" role="group" aria-label="סינון לפי קטגוריה"></div>
+
+    <p id="status" class="status" aria-live="polite"></p>
+    <section id="links" class="links" aria-label="קישורים"></section>
+  </main>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
