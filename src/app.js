@@ -104,20 +104,41 @@ function el(tag, className, text) {
   return node;
 }
 
-function createCard(link) {
+// Fill `node` with `text`, wrapping every case-insensitive match of `query` in <mark>.
+function appendHighlighted(node, text, query) {
+  const q = query.toLocaleLowerCase();
+  const lower = text.toLocaleLowerCase();
+  // Lowercasing can change string length for a few characters; skip highlighting then.
+  if (!q || lower.length !== text.length) {
+    node.textContent = text;
+    return node;
+  }
+  let start = 0;
+  let i = lower.indexOf(q);
+  while (i !== -1) {
+    if (i > start) node.append(text.slice(start, i));
+    node.append(el('mark', null, text.slice(i, i + q.length)));
+    start = i + q.length;
+    i = lower.indexOf(q, start);
+  }
+  if (start < text.length) node.append(text.slice(start));
+  return node;
+}
+
+function createCard(link, query) {
   const card = el('article', 'card');
 
   card.append(el('span', 'card-category', link.category));
 
   const title = el('h2', 'card-title');
-  const a = el('a', null, link.title);
+  const a = appendHighlighted(el('a'), link.title, query);
   a.href = link.url;
   a.target = '_blank';
   a.rel = 'noopener noreferrer';
   title.append(a);
   card.append(title);
 
-  card.append(el('p', 'card-desc', link.description));
+  card.append(appendHighlighted(el('p', 'card-desc'), link.description, query));
   card.append(el('p', 'card-url', link.url));
 
   const copyBtn = el('button', 'copy-btn', 'העתק');
@@ -143,7 +164,8 @@ function getFiltered() {
 
 function renderLinks() {
   const filtered = getFiltered();
-  els.links.replaceChildren(...filtered.map(createCard));
+  const query = state.query.trim();
+  els.links.replaceChildren(...filtered.map((link) => createCard(link, query)));
   if (filtered.length === 0) {
     els.links.append(el('p', 'empty', 'לא נמצאו קישורים מתאימים.'));
   }

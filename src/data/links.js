@@ -62,19 +62,19 @@ export const mockLinks = [
     title: 'האתר הראשון שלי',
     url: 'https://matanbuchnik.github.io/my-first-site-/',
     category: 'אישי',
-    description: '',
+    description: 'האתר הראשון שבניתי ופרסמתי ב-GitHub Pages.',
   },
   {
     title: 'הפרופיל האישי שלי ב-github',
     url: 'https://github.com/matanbuchnik',
     category: 'אישי',
-    description: '',
+    description: 'כל המאגרים והפרויקטים שלי ב-GitHub.',
   },
   {
     title: 'מאגר הפרויקט ״my links"',
     url: 'https://github.com/matanbuchnik/my-links',
     category: 'אישי',
-    description: '',
+    description: 'קוד המקור של דף הקישורים הזה.',
   },
 ];
 
